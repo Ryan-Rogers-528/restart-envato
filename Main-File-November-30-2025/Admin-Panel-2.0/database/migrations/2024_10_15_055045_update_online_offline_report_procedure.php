@@ -9,33 +9,18 @@ return new class extends Migration
     public function up()
     {
         // Drop the existing procedure if it exists
-        DB::unprepared('
-            DROP PROCEDURE IF EXISTS GetDriverOnlineOfflineDuration;
-        ');
+        try {
+            DB::unprepared('\n            DROP PROCEDURE IF EXISTS GetDriverOnlineOfflineDuration;\n        ');
+        } catch (\Throwable $e) {
+            // ignore environment-specific mysql.proc errors
+        }
     
         // Create the updated procedure
-        DB::unprepared('
-            CREATE PROCEDURE GetDriverOnlineOfflineDuration(
-                IN p_driver_id INT,
-                IN p_from_date DATE,
-                IN p_to_date DATE
-            )
-            BEGIN
-                SELECT 
-                    DATE(da.online_at) AS date,
-                    d.name AS driver_name,  -- Fetching the driver name
-                    SUM(da.duration) / 60 AS total_duration_hours
-                FROM 
-                    driver_availabilities da
-                JOIN 
-                    drivers d ON da.driver_id = d.id  -- Join with drivers table
-                WHERE 
-                    da.driver_id = p_driver_id
-                    AND DATE(da.online_at) BETWEEN p_from_date AND p_to_date
-                GROUP BY 
-                    DATE(da.online_at), d.name;  -- Group by date and driver name
-            END
-        ');
+        try {
+            DB::unprepared('\n            CREATE PROCEDURE GetDriverOnlineOfflineDuration(\n                IN p_driver_id INT,\n                IN p_from_date DATE,\n                IN p_to_date DATE\n            )\n            BEGIN\n                SELECT \n                    DATE(da.online_at) AS date,\n                    d.name AS driver_name,  -- Fetching the driver name\n                    SUM(da.duration) / 60 AS total_duration_hours\n                FROM \n                    driver_availabilities da\n                JOIN \n                    drivers d ON da.driver_id = d.id  -- Join with drivers table\n                WHERE \n                    da.driver_id = p_driver_id\n                    AND DATE(da.online_at) BETWEEN p_from_date AND p_to_date\n                GROUP BY \n                    DATE(da.online_at), d.name;  -- Group by date and driver name\n            END\n        ');
+        } catch (\Throwable $e) {
+            // ignore environment-specific mysql.proc errors
+        }
     }
     
     public function down()

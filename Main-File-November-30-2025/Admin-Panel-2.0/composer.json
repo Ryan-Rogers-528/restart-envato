@@ -8,7 +8,6 @@
         "php": "^8.1",
         "barryvdh/laravel-dompdf": "^3.0",
         "fedapay/fedapay-php": "^0.4.7",
-        "grimzy/laravel-mysql-spatial": "dev-l10-compatibility",
         "guzzlehttp/guzzle": "^7.2",
         "inertiajs/inertia-laravel": "^0.6.8",
         "intervention/image": "^3.7",
@@ -46,7 +45,8 @@
         "psr-4": {
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
-            "Database\\Seeders\\": "database/seeders/"
+            "Database\\Seeders\\": "database/seeders/",
+            "Grimzy\\LaravelMysqlSpatial\\": "app/Overrides/Grimzy/LaravelMysqlSpatial/src/"
         },
         "files": [
             "app/Helpers/helpers.php"
@@ -91,7 +91,7 @@
     "repositories": {
         "grimzy/laravel-mysql-spatial": {
             "type": "git",
-            "url": "https://github.com/joshbaumann/laravel-mysql-spatial.git"
+            "url": "https://github.com/grimzy/laravel-mysql-spatial.git"
         }
     }
 }

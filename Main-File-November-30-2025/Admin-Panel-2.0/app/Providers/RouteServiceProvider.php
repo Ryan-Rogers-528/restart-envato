@@ -42,6 +42,8 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapApiRoutes();
 
         $this->mapWebRoutes();
+
+        $this->mapAdminRoutes();
     }
 
     /**
@@ -71,6 +73,22 @@ class RouteServiceProvider extends ServiceProvider
              ->middleware('api')
              ->namespace($this->namespace)
              ->group(base_path('routes/api.php'));
+    }
+
+    /**
+     * Define the "admin" routes for the application.
+     * These routes are prefixed with 'admin' and use the 'web' middleware.
+     * Route names are prefixed with 'admin.'
+     *
+     * @return void
+     */
+    protected function mapAdminRoutes()
+    {
+        Route::prefix('admin')
+             ->middleware('web')
+             ->name('admin.')
+             ->namespace($this->namespace.'\\Web')
+             ->group(base_path('routes/web/admin.php'));
     }
 
    
