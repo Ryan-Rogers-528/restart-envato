@@ -812,6 +812,27 @@ class RolesAndPermissionsSeeder extends Seeder
             'sub_menu'=>null,
             'main_link'=>'driver-wallet',
         ],
+        PermissionSlug::DRIVER_RULES => [
+            'name' => 'driver-rules',
+            'description' => 'Driver Rules main',
+            'main_menu'=>'drivers-management',
+            'sub_menu'=> null,
+            'main_link'=>'all-driver-rules',
+        ],
+        PermissionSlug::ALL_DRIVER_RULES => [
+            'name' => 'all-driver-rules',
+            'description' => 'All Driver Rules',
+            'main_menu'=>'drivers-management',
+            'sub_menu'=>'driver_rules',
+            'sub_link'=>'all-driver-rules',
+        ],
+        PermissionSlug::DELETED_DRIVER_RULES => [
+            'name' => 'deleted-driver-rules',
+            'description' => 'Deleted Driver Rules',
+            'main_menu'=>'drivers-management',
+            'sub_menu'=>'driver_rules',
+            'sub_link'=>'deleted-driver-rules',
+        ],
         PermissionSlug::NEGETIVE_BALANCE_DRIVERS => [
             'name' => 'negetive-balance-drivers',
             'description' => 'drivers rating view',

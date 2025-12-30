@@ -125,6 +125,7 @@ export default {
      || path.startsWith('/driver-needed-documents') || path.startsWith('/report/driver-report') || path.startsWith('/user-dashboard') || path.startsWith('/drivers-rating')
      || path.startsWith('/fleet-drivers')  || path.startsWith('/fleet-drivers/pending')  || path.startsWith('/fleet-needed-documents')
      || path.startsWith('/manage-fleet') || path.startsWith('/pending-drivers') || path.startsWith('/approved-drivers')  || path.startsWith('/fleet-drivers') 
+     || path.startsWith('/all-driver-rules') || path.startsWith('/deleted-driver-rules')
      || path.startsWith('/driver-bank-info') || path.startsWith('/report/fleet-report')
      || path.startsWith('/report/driver-duty-report') || path.startsWith('/subscription')
      || path.startsWith('/referral-settings') ||path.startsWith('/driver-referral-settings') ||path.startsWith('/referral-translation') || path.startsWith('/referral-dashboard') || path.startsWith('/agents') || path.startsWith('/agent-commission') || path.startsWith('/owner-dashboard') || path.startsWith('/withdrawal-request-owners') ||

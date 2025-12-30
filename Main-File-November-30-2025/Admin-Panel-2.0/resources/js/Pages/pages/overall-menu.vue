@@ -244,6 +244,9 @@ export default {
                                                                         <li style="height: 50px;" v-if="permissions.includes('view-approved-drivers')">
                                                                             <Link href="/approved-drivers"  class="list-unstyled mt-3 ">{{$t("approved-drivers")}}</Link>
                                                                         </li>
+                                                                        <li  style="height: 45px;" v-if="permissions.includes('driver-rules')">
+                                                                            <Link href="/all-driver-rules"  class="list-unstyled  mt-3 ">{{$t("driver-rules")}}</Link>
+                                                                        </li>
                                                                         <li  style="height: 45px;" v-if="permissions.includes('manage-subscription')">
                                                                             <Link href="/subscription"  class="list-unstyled  mt-3 ">{{$t("subscription")}}</Link>
                                                                         </li>
@@ -267,7 +270,7 @@ export default {
                                                             </li>
                                                             <!-- End Driver Management -->
                                                              <!-- Loyalty rewards section -->
-                                                            <li ref="loyaltySection" style="margin-top: 415px;">
+                                                            <li ref="loyaltySection" style="margin-top: 430px;">
                                                                 <div class="first-list" >
                                                                     <div class="list-wrap" v-if="permissions.includes('referral-settings-view')">
                                                                         <BLink href="javascript:void(0);" class="menu-item ">

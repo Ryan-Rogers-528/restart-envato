@@ -76,6 +76,23 @@ Route::middleware('auth:sanctum', config('jetstream.auth_session'),)->group(func
             Route::middleware(['permission:delete-subscription'])->delete('/delete/{plan}', 'SubscriptionController@delete');
         });
 
+        // Driver Rules - placeholder routes for Driver Rules pages
+        Route::group(['middleware' => 'permission:driver-rules'], function(){
+            Route::get('/all-driver-rules', 'DriverRulesController@index');
+            Route::get('/all-driver-rules/list', 'DriverRulesController@fetch');
+            Route::get('/all-driver-rules/create', 'DriverRulesController@create');
+            Route::get('/all-driver-rules/edit/{rule}', 'DriverRulesController@edit');
+            Route::post('/all-driver-rules/store', 'DriverRulesController@store');
+            Route::post('/all-driver-rules/update/{rule}', 'DriverRulesController@update');
+            Route::post('/all-driver-rules/delete/{rule}', 'DriverRulesController@delete');
+            Route::post('/all-driver-rules/toggle-status/{rule}', 'DriverRulesController@toggleStatus');
+
+            Route::get('/deleted-driver-rules', 'DriverRulesController@deleted');
+            Route::get('/deleted-driver-rules/list', 'DriverRulesController@deletedFetch');
+            Route::post('/deleted-driver-rules/restore/{id}', 'DriverRulesController@restore');
+            Route::post('/deleted-driver-rules/delete/{id}', 'DriverRulesController@forceDelete');
+        });
+
         Route::group(['prefix' => 'peak_zone','middleware' =>'permission:peak-zone-view'], function () {
             // prefix('zone')->group(function () {
             Route::get('/', 'PeakZoneController@index');

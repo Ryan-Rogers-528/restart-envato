@@ -412,6 +412,24 @@ export default {
                   {{ $t("approved-drivers") }}
                 </Link>
               </li>
+              <li class="nav-item" v-if="permissions.includes('driver-rules')">
+                <BLink class="nav-link " href="#driverrules" data-bs-toggle="collapse" role="button"
+                  aria-expanded="false" aria-controls="driverrules" data-key="t-driver-rules">
+                  <span>{{ $t("driver-rules") }}</span>
+              </BLink>
+                <div class="collapse menu-dropdown" id="driverrules">
+                  <ul class="nav nav-sm flex-column">
+                    <li class="nav-item" v-if="permissions.includes('all-driver-rules')">
+                      <Link href="/all-driver-rules" class="nav-link" data-key="t-all-driver-rules"> {{ $t("all-driver-rules") }}
+                      </Link>
+                    </li>
+                    <li class="nav-item" v-if="permissions.includes('deleted-driver-rules')">
+                      <Link href="/deleted-driver-rules" class="nav-link" data-key="t-deleted-driver-rules"> {{ $t("deleted-driver-rules") }}
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              </li>
               <li class="nav-item" v-if="permissions.includes('manage-subscription')">
                 <Link href="/subscription" class="nav-link" data-key="t-subscription">
                   {{ $t("subscription") }}
